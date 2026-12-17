@@ -1,0 +1,48 @@
+services:
+  test-caddy:
+    image: caddy:2-alpine
+    container_name: test-caddy
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      - caddy
+      - test
+
+  front:
+    image: nginx:alpine
+    restart: unless-stopped
+    networks:
+      - test
+
+  back:
+    image: your-back-image:latest
+    restart: unless-stopped
+    networks:
+      - test
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - test
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - test
+
+volumes:
+  pg_data:
+
+networks:
+  caddy:
+    external: true
+  test:

@@ -1,0 +1,12 @@
+main.com {
+	root * /srv
+	file_server
+}
+
+test.main.com, api.test.main.com {
+	reverse_proxy test-caddy:80
+}
+
+:80 {
+	respond 404
+}

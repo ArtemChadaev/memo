@@ -1,0 +1,20 @@
+{
+	auto_https off
+}
+
+http://test.main.com {
+	reverse_proxy front:80
+}
+
+http://api.test.main.com {
+	handle_path /api/* {
+		reverse_proxy back:8080
+	}
+	handle {
+		reverse_proxy front:80
+	}
+}
+
+:80 {
+	respond 404
+}
